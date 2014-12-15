@@ -88,7 +88,7 @@ The argument is a number of port the clients to connect to. The considering why 
 
 As noted before, the second step is binding a socket to local end point. Although it was mentioned that binding is neccessary for server, the host IP needed to bind to is not a constructor's argument. The reason why is that IP is always 127.0.0.1. Furthermore, thre is no need in reconnect so there is no reconnect delay; an isWithLength field can be set by direct access, its sence is just the same as client's one. 
 
-The third step is listening. It is implemented by socket's Listen method, the default count of clients listened simultaneously is one thousand; this value can not be changed. 
+The third step is listening. It is implemented by socket's Listen method, the default count of clients listened simultaneously is one thousand; this value can not be changed. 1000 clients ought to be enough for everybody :-). 
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
 
 **To prepare a server to interact one doesn't need to do anything but calling the constructor.**
