@@ -91,5 +91,13 @@ As noted before, the second step is binding a socket to local end point. Althoug
 The third step is listening. It is implemented by socket's Listen method, the default count of clients listened simultaneously is one thousand; this value can not be changed. 1000 clients ought to be enough for everybody :-). 
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
 
-**To prepare a server to interact one doesn't need to do anything but calling the constructor.**
+There is also a signal misleadingly named onConnect that allows one to do something when accepting is done. Its type is SocketClient -> Void and it may be used next way:
 
+    server.onConnect.add(function(cl:SocketClient)
+    {
+        /*Some code.*/
+    });
+
+Of course, you may use not only anonymous function as considered before. 
+
+**To prepare a server to interact one doesn't need to do anything but calling the constructor.**
