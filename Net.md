@@ -138,3 +138,6 @@ The sixth and seventh steps are just the same as in a client. To destroy server 
     server.destroy();
 
 and it will do all the work needed. 
+
+##Examples
+Let's consider a simple example. We need a client and a server, the client will connect to the server, the server will send a data to the client when it gets accepted, the client will do to the server.
