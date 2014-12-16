@@ -27,7 +27,7 @@ If all the default values seems to be what you need, you may type just
 
     var client = new SocketClient(60001);
 
-Next step one should make is binding socket to local end point. Although it is neccessary to bind server to pair IP/port, there is no need to do client the same way. Anyhow, the Connect method does it automatically so one doesn't need to make one's head messed. 
+Next step one should make is binding socket to local end point. Although it is neccessary to bind server to pair IP/port, there is no need to do client the same way. Anyhow, the Connect method does it automatically so one doesn't need to mess with one's head.
 
 The third step is listening and it relates to server only.
 
@@ -86,7 +86,7 @@ The argument is a number of port the clients to connect to. The considering why 
 
 **Notice, that port in server's and client's constructors must be the same.**
 
-As noted before, the second step is binding a socket to local end point. Although it was mentioned that binding is neccessary for server, the host IP needed to bind to is not a constructor's argument. The reason why is that IP is always 127.0.0.1. Furthermore, thre is no need in reconnect so there is no reconnect delay; an isWithLength field can be set by direct access, its sence is just the same as client's one. 
+As noted before, the second step is binding a socket to local end point. Although it was mentioned that binding is neccessary for server, the host IP needed to bind to is not a constructor's argument. The reason why is that IP is always 127.0.0.1. Furthermore, thre is no need in reconnect so there is no reconnect delay; an isWithLength field can be set by direct access, its meaning is just the same as client's one. 
 
 The third step is listening. It is implemented by socket's Listen method, the default count of clients listened simultaneously is one thousand; this value can not be changed. 1000 clients ought to be enough for everybody :-). 
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
@@ -101,3 +101,39 @@ There is also a signal misleadingly named onConnect that allows one to do someth
 Of course, you may use not only anonymous function as considered before. 
 
 **To prepare a server to interact one doesn't need to do anything but calling the constructor.**
+
+The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As considered before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you send a data next way:
+
+    server.onConnect.add(function(cl:SocketClient)
+    {
+	    var b_out:BytesOutput = new BytesOutput();
+	    b_out.writeDouble(23.23);
+	    cl.send(b_out);
+    });
+
+And the data will be sent to the client accepted. On the other hand, you may also use server's method send that provides sending to all the clients:
+
+    var b_out:BytesOutput = new BytesOutput();
+    b_out.writeDouble(23.23);
+    server.send(b_out);
+
+Or you may use send2other method which sends data to all the clients excepting chosen one. The using looks like this:
+
+    server.onConnect.add(function(cl:SocketClient)
+    {
+		var b_out:BytesOutput = new BytesOutput();
+		b_out.writeDouble(23.23);
+		server.send2other(b_out, cl);
+    });
+
+To receive the data one may use an onData signal the same way as client. Let the client send the string "Hello, World!", then to receive it type:
+
+    server.onData.add(function(b_in:BytesInput)
+    {
+		trace(b_in.readString("Hello, World!".length));
+    });
+
+The sixth and seventh steps are just the same as in a client. To destroy server correctly one should just call 
+
+    server.destroy();
+
