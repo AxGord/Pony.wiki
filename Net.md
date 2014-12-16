@@ -137,3 +137,4 @@ The sixth and seventh steps are just the same as in a client. To destroy server 
 
     server.destroy();
 
+and it will do all the work needed. 
