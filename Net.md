@@ -78,7 +78,7 @@ It is guaranteed, that sending/receiving process executing when destroy is calle
 **To destroy the client just call the destroy method.**
 
 ### Server steps
-The class representing a server is SocketServer. Creating a server is even simpler than doing a client. The only argument one should set is port:
+The class representing a server is SocketServer. Creating server is even simpler than doing client. The only argument one should set is port:
 
     var server:SocketServer = new SocketServer(60001);
 
@@ -141,3 +141,83 @@ and it will do all the work needed.
 
 ##Examples
 Let's consider a simple example. We need a client and a server, the client will connect to the server, the server will send a data to the client when it gets accepted, the client will do to the server.
+
+    package ;
+
+    import haxe.io.BytesInput;
+    import haxe.io.BytesOutput;
+    import pony.net.SocketClient;
+    import pony.net.SocketServer;
+
+
+    class Main 
+    {
+	
+	static function main() 
+	{
+		var server:SocketServer = new SocketServer(60001);
+		var client:SocketClient = new SocketClient(60001);
+		server.onConnect.add(function(cl:SocketClient)
+		{
+			var b_out:BytesOutput = new BytesOutput();
+			b_out.writeDouble(23.23);
+			cl.send(b_out);
+		});
+		client.onData.add(function(b_in:BytesInput)
+		{
+			trace("Server says: " + b_in.readDouble() + ".");
+			var b_out:BytesOutput = new BytesOutput();
+			b_out.writeDouble(34.34);
+			client.send(b_out);
+		});
+		server.onData.add(function(b_in:BytesInput)
+		{
+			trace("Client says: " + b_in.readDouble() + ".");
+		});
+		Sys.getChar(false);
+	}
+    }
+
+The first thing you should note is that exactly pony.net.SocketClient/Server imported, not pony.net.cs.SocketClient/Server or pony.net.nodejs.SocketClient/Server or anything another one. 
+
+The output is:
+
+    Main.hx:27: Server says: 23,23.
+    Main.hx:34: Client says: 34,34.
+
+The two first strings are:
+
+    var server:SocketServer = new SocketServer(60001);
+    var client:SocketClient = new SocketClient(60001);
+
+Here the server and the clent is created, the client also starts to connect and the server starts to accept. 
+
+    server.onConnect.add(function(cl:SocketClient)
+    {
+		var b_out:BytesOutput = new BytesOutput();
+		b_out.writeDouble(23.23);
+		cl.send(b_out);
+    });
+
+Here we define the callback which is called when server accepts a client. 
+
+    client.onData.add(function(b_in:BytesInput)
+    {
+		trace("Server says: " + b_in.readDouble() + ".");
+		var b_out:BytesOutput = new BytesOutput();
+		b_out.writeDouble(34.34);
+		client.send(b_out);
+    });
+
+The defining of the callback which is called when client receives a data. 
+
+    server.onData.add(function(b_in:BytesInput)
+    {
+		trace("Client says: " + b_in.readDouble() + ".");
+    });
+
+In conclusion, the defining of the callback which is called when server receives a data. 
+
+    Sys.getChar(false);
+
+Don't forget to stop for asynchronous sockets to finish their executing before the application does. 
