@@ -102,7 +102,7 @@ Of course, you may use not only anonymous function as considered before.
 
 **To prepare a server to interact one doesn't need to do anything but calling the constructor.**
 
-The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As considered before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you send a data next way:
+The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As considered before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data next way:
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -221,3 +221,61 @@ In conclusion, the defining of the callback which is called when server receives
     Sys.getChar(false);
 
 Don't forget to stop for asynchronous sockets to finish their executing before the application does. 
+
+An example a little more complicated. We have now five clients, and the server tells if client is connected to all the clients. The code is:
+
+    package ;
+
+    import haxe.io.BytesInput;
+    import haxe.io.BytesOutput;
+    import pony.net.SocketClient;
+    import pony.net.SocketServer;
+
+    class Main 
+    {
+	
+	static function main() 
+	{
+		var server:SocketServer = new SocketServer(60001);
+		server.onData.add(function(b_in:BytesInput)
+		{
+			var num = b_in.readInt16();
+			var b_out:BytesOutput = new BytesOutput();
+			b_out.writeInt16(num);
+			server.send(b_out);
+		});
+		for (i in 0...5) 
+		{
+			var client:SocketClient = new SocketClient(60001);
+			client.onData.add(function(b_in:BytesInput)
+			{
+				var num:Int = b_in.readInt16();
+				if (num == i) trace("Client # " + i + "says: Client # " + num + " connected. It's me!") 
+				else trace("Client # " + i + "says: Client # " + num + " connected.");
+			});
+			var b_out:BytesOutput = new BytesOutput();
+			b_out.writeInt16(i);
+			client.send(b_out);
+		}
+		
+		Sys.getChar(false);
+    }
+
+The output is:
+
+    Main.hx:31: Client # 0says: Client # 0 connected. It's me!
+    Main.hx:32: Client # 0says: Client # 1 connected.
+    Main.hx:32: Client # 0says: Client # 2 connected.
+    Main.hx:31: Client # 2says: Client # 2 connected. It's me!
+    Main.hx:31: Client # 1says: Client # 1 connected. It's me!
+    Main.hx:32: Client # 0says: Client # 3 connected.
+    Main.hx:32: Client # 1says: Client # 2 connected.
+    Main.hx:32: Client # 2says: Client # 3 connected.
+    Main.hx:31: Client # 3says: Client # 3 connected. It's me!
+    Main.hx:32: Client # 1says: Client # 3 connected.
+    Main.hx:32: Client # 1says: Client # 4 connected.
+    Main.hx:32: Client # 0says: Client # 4 connected.
+    Main.hx:32: Client # 2says: Client # 4 connected.
+    Main.hx:32: Client # 3says: Client # 4 connected.
+    Main.hx:31: Client # 4says: Client # 4 connected. It's me!
+
