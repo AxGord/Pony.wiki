@@ -4,7 +4,7 @@ A library that provides creating net sockets.
 One of the way to connect two applications is to use Berkeley sockets (or another net sockets based on Berkeley ones). One can create socket-server and socket-client and the library helps to do it in a simple way. 
 ## Structure of the library
 The library consists of several classes and interfaces: SocketServer, SocketClient, SocketServer/SocketServerBase etc. For those who are not going to develop the library the most important classes are SocketServer and SocketClient representing an interface of the interaction itself. As one may guess by naming, SocketServer class has methods and fields for server socket and SocketClient has methods and fields for client one. 
-## Socket steps of interaction
+## Steps of interaction
 There are seven steps of socket interaction and these steps are: creating, binding, listening, connecting/accepting, reading/writing, preparing to close, closing. Let's consider them for sockets to be a client and a server. 
 ### Client steps
 The first action you have do with every socket is to create it. As mentioned before, the class representing client socket is SocketClient so to create client you should use constructor, 
@@ -35,7 +35,7 @@ The fourth step of interaction is connecting. The client socket connects to serv
 
 **By calling the constructor you "simultaneously" create the client and connect it to the server.**
 
-The fifth and the main step is sending and receiving a data. To send data one should form it by using a BytesOutput class and send by send method. The code is
+The fifth and the main step is sending and receiving a data. To send data one should form it by using a BytesOutput class and send by send method. The code is:
 
     var data:BytesOutput = new BytesOutput();
     data.writeString("Hello, World!");
@@ -86,7 +86,7 @@ The argument is a number of port the clients to connect to. The considering why 
 
 **Notice, that port in server's and client's constructors must be the same.**
 
-As noted before, the second step is binding a socket to local end point. Although it was mentioned that binding is neccessary for server, the host IP needed to bind to is not a constructor's argument. The reason why is that IP is always 127.0.0.1. Furthermore, thre is no need in reconnect so there is no reconnect delay; an isWithLength field can be set by direct access, its meaning is just the same as client's one. 
+As noted before, the second step is binding a socket to local end point. Although it was mentioned that binding is neccessary for server, the host IP needed to bind to is not a constructor's argument. The reason why is that IP is always 127.0.0.1. Furthermore, there is no need in reconnect so there is no reconnect delay; an isWithLength field can be set by direct access, its meaning is just the same as client's one. 
 
 The third step is listening. It is implemented by socket's Listen method, the default count of clients listened simultaneously is one thousand; this value can not be changed. 1000 clients ought to be enough for everybody :-). 
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
@@ -178,7 +178,7 @@ Let's consider a simple example. We need a client and a server, the client will 
 	}
     }
 
-The first thing you should note is that exactly pony.net.SocketClient/Server imported, not pony.net.cs.SocketClient/Server or pony.net.nodejs.SocketClient/Server or anything another one. 
+The first thing you should note is that exactly pony.net.SocketClient/Server imported, not pony.net.cs.SocketClient/Server nor pony.net.nodejs.SocketClient/Server nor anything another one. 
 
 The output is:
 
