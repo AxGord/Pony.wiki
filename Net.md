@@ -62,7 +62,7 @@ Of course, it is not neccesary callback to be static - it is just because used i
     }
     client.onData.add(receiveCallback);
 
-But the best practice is using anonymous function:
+But the most comfortable way is using an anonymous function:
 
     client.onData.add(function(b_in:BytesInput)
     {
@@ -178,7 +178,7 @@ Let's consider a simple example. We need a client and a server, the client will 
 	}
     }
 
-The first thing you should note is that exactly pony.net.SocketClient/Server imported, not pony.net.cs.SocketClient/Server nor pony.net.nodejs.SocketClient/Server nor anything another one. 
+The first thing you should note is that exactly pony.net.SocketClient/Server imported, neither pony.net.cs.SocketClient/Server nor pony.net.nodejs.SocketClient/Server nor anything another one. 
 
 The output is:
 
@@ -190,7 +190,7 @@ The two first strings are:
     var server:SocketServer = new SocketServer(60001);
     var client:SocketClient = new SocketClient(60001);
 
-Here the server and the clent is created, the client also starts to connect and the server starts to accept. 
+Here the server and the client is created, the client also starts to connect and the server starts to accept. 
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -222,7 +222,7 @@ In conclusion, the defining of the callback which is called when server receives
 
 Don't forget to stop for asynchronous sockets to finish their executing before the application does. 
 
-An example a little more complicated. We have now five clients, and the server tells if client is connected to all the clients. The code is:
+The example a little more complicated. We have now five clients, and the server tells about client connecting to all the clients. The code is:
 
     package ;
 
@@ -260,6 +260,7 @@ An example a little more complicated. We have now five clients, and the server t
 		
 		Sys.getChar(false);
     }
+    }
 
 The output is:
 
@@ -278,4 +279,60 @@ The output is:
     Main.hx:32: Client # 2says: Client # 4 connected.
     Main.hx:32: Client # 3says: Client # 4 connected.
     Main.hx:31: Client # 4says: Client # 4 connected. It's me!
+
+All the actions are just the same as in previous example. 
+
+The example with reconnect. We have client trying to connect to server while it doesn't exist. The code is:
+
+    package ;
+
+    import haxe.io.BytesInput;
+    import haxe.io.BytesOutput;
+    import pony.net.SocketClient;
+    import pony.net.SocketServer;
+    import pony.time.Timer;
+
+    class Main 
+    {
+	
+	static function main() 
+	{
+		var server:SocketServer = null;
+		var client:SocketClient = new SocketClient(60001, 500);
+		Timer.delay(500, function() 
+		{
+			server = new SocketServer(60001);
+			server.onConnect.add(function(cl:SocketClient)
+			{
+				trace("Client successfully connected.");
+			});
+		});
+		Sys.getChar(false);
+	}
+    }
+
+Firstly note, that we use pony.time.Timer to create a server. We have empty server, 
+
+    var server:SocketServer = null;
+
+and want the client to reconnect every 500 ms,
+
+    var client:SocketClient = new SocketClient(60001, 500);
+
+Then we create "non-empty" server using Timer,
+
+    Timer.delay(500, function() 
+		{
+			server = new SocketServer(60001);
+			server.onConnect.add(function(cl:SocketClient)
+			{
+				trace("Client successfully connected.");
+			});
+		});
+
+The output is:
+
+    SocketClientBase.hx:89: Reconnect after 500 ms
+    Main.hx:25: Client successfully connected.
+
 
