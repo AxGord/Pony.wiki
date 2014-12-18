@@ -43,7 +43,7 @@ The fifth and the main step is sending and receiving a data. To send data one sh
 
 It's pretty simple. 
 
-To receive data one should use callback with BytesInput -> Void type in client's onData signal. For example, server sent a number with double-precision floating-point format. You may receive it next way:
+To receive data one should use callback with BytesInput -> Void type in client's onData signal. For example, server sent a number with double-precision floating-point format. You may receive it this way:
 
     client.onData.add(receiveCallback);
 
@@ -91,7 +91,7 @@ As noted before, the second step is binding a socket to local end point. Althoug
 The third step is listening. It is implemented by socket's Listen method, the default count of clients listened simultaneously is one thousand; this value can not be changed. 1000 clients ought to be enough for everybody :-). 
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
 
-There is also a signal misleadingly named onConnect that allows one to do something when accepting is done. Its type is SocketClient -> Void and it may be used next way:
+There is also a signal misleadingly named onConnect that allows one to do something when accepting is done. Its type is SocketClient -> Void and it may be used this way:
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -102,7 +102,7 @@ Of course, you may use not only anonymous function as considered before.
 
 **To prepare a server to interact one doesn't need to do anything but calling the constructor.**
 
-The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As considered before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data next way:
+The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As considered before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data this way:
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -311,7 +311,7 @@ The example with reconnect. We have client trying to connect to server while it 
 	}
     }
 
-Firstly note, that we use pony.time.Timer to create a server. We have empty server, 
+Firstly note, that we use pony.time.Timer, it helps us to create a server. We have empty server, 
 
     var server:SocketServer = null;
 
