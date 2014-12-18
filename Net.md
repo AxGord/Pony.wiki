@@ -311,7 +311,7 @@ The example with reconnect. We have client trying to connect to server while it 
 	}
     }
 
-Firstly note, that we use pony.time.Timer, it helps us to create a server. We have empty server, 
+Firstly note, that we use pony.time.Timer, it helps us to create a server. We have "empty" server, 
 
     var server:SocketServer = null;
 
