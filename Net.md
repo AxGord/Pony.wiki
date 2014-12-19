@@ -7,7 +7,7 @@ The library consists of several classes and interfaces: SocketServer, SocketClie
 ## Steps of interaction
 There are seven steps of socket interaction and these steps are: creating, binding, listening, connecting/accepting, reading/writing, preparing to close, closing. Let's consider them for sockets to be a client and a server. 
 ### Client steps
-The first action you have do with every socket is to create it. As mentioned before, the class representing client socket is SocketClient so to create client you should use constructor, 
+The first action you have to do with every socket is to create it. As mentioned before, the class representing client socket is SocketClient so to create client you should use constructor, 
 
     var client = new SocketClient("127.0.0.1", 60001, -1, true);
 
@@ -15,7 +15,7 @@ The arguments are:
 * first - host IP-address, string;
 * second - port, integer;
 * third - reconnect delay, ms, integer;
-* fourth - flag "isWithLength" indicating if the length of datagramm is added to it, boolean.
+* fourth - flag "isWithLength" indicating if the length of datagramm is added to datagramm itself, boolean.
 
 The first argument contains a server's IP, default value is "127.0.0.1". The second argument is a number of server's port to connect to. The third argument is a time, in milliseconds, the client has to wait for before it is to connect again; it's needed if connection is broken or the process of connecting is failed. -1 means that there is no reconnect at all, default value is -1. The fourth argument is a flag that indicates if the length of a datagramm is sent with the datagramm itself. If true, the datagramm consists of two parts: a data and a four-byte integer being equal to length of data. The default value is true. 
 
@@ -27,7 +27,7 @@ If all the default values seems to be what you need, you may type just
 
     var client = new SocketClient(60001);
 
-Next step one should make is binding socket to local end point. Although it is neccessary to bind server to pair IP/port, there is no need to do client the same way. Anyhow, the Connect method does it automatically so one doesn't need to mess with one's head.
+Next step one should make is binding socket to local end point. Although it is necessary to bind server to pair IP/port, there is no need to do client the same way. Anyhow, the Connect method does it automatically so one doesn't need to mess with one's head.
 
 The third step is listening and it relates to server only.
 
@@ -54,7 +54,7 @@ To receive data one should use callback with BytesInput -> Void type in client's
 	    trace(b_in.readDouble());
     }
 
-Of course, it is not neccesary callback to be static - it is just because used in static main function. You may declare callback inside main like this:
+Of course, it is not necessary callback to be static - it is just because used in static main function. You may declare callback inside main like this:
 
     function receiveCallback(b_in:BytesInput):Void
     {
@@ -86,9 +86,10 @@ The argument is a number of port the clients to connect to. The considering why 
 
 **Notice, that port in server's and client's constructors must be the same.**
 
-As noted before, the second step is binding a socket to local end point. Although it was mentioned that binding is neccessary for server, the host IP needed to bind to is not a constructor's argument. The reason why is that IP is always 127.0.0.1. Furthermore, there is no need in reconnect so there is no reconnect delay; an isWithLength field can be set by direct access, its meaning is just the same as client's one. 
+As noted before, the second step is binding a socket to local end point. Although it was mentioned that binding is necessary for server, the host IP needed to bind to is not a constructor's argument. The reason why is that IP is always 127.0.0.1. Furthermore, there is no need in reconnect so there is no reconnect delay; an isWithLength field can be set by direct access, its meaning is just the same as client's one. 
 
 The third step is listening. It is implemented by socket's Listen method, the default count of clients listened simultaneously is one thousand; this value can not be changed. 1000 clients ought to be enough for everybody :-). 
+
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
 
 There is also a signal misleadingly named onConnect that allows one to do something when accepting is done. Its type is SocketClient -> Void and it may be used this way:
@@ -102,7 +103,7 @@ Of course, you may use not only anonymous function as considered before.
 
 **To prepare a server to interact one doesn't need to do anything but calling the constructor.**
 
-The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As considered before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data this way:
+The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As noted before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data this way:
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -117,7 +118,7 @@ And the data will be sent to the client accepted. On the other hand, you may als
     b_out.writeDouble(23.23);
     server.send(b_out);
 
-Or you may use send2other method which sends data to all the clients excepting chosen one. The using looks like this:
+Or you may use send2other method which sends data to all the clients except chosen one. The using looks like this:
 
     server.onConnect.add(function(cl:SocketClient)
     {
