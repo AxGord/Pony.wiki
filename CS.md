@@ -28,3 +28,4 @@ or
         /*Some code.*/
     }
 
+**Note, that lockedOblect can be only of reference type. If it is not, SynchronizationLockException will be thrown.**
