@@ -1,7 +1,7 @@
 # CSharp
 A library providing specific CSharp features. 
 ## Introduction 
-When necessary to use CSharp platform, one face the trouble when some specific CSharp keywords is lacking in Haxe. The library helps to use them. By now there is just one class Synchro providing thread synchronization. 
+When necessary to use CSharp platform, one faces the trouble when some specific CSharp keywords is lacking in Haxe. The library helps to use them. By now there is just one class Synchro providing thread synchronization. 
 ## Synchro
 A static class providing synchronisation. It has two methods: lock and mutex. 
 ### Methods
@@ -29,3 +29,4 @@ or
     }
 
 **Note, that lockedOblect can be only of reference type. If it is not, SynchronizationLockException will be thrown.**
+
