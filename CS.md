@@ -14,19 +14,21 @@ Lock method implements a lock keyword. CSharp syntax is:
 
 The method needs two arguments: an object (Dynamic) and a callback (Void -> Void), so syntax looks like this:
 
-    lock(lockedObject, function() 
+    Synchro.lock(lockedObject, function() 
     {
         /*Some code.*/
     });
 
 or
 
-    lock(lockedObject, someFunc);
+    Synchro.lock(lockedObject, someFunc);
     ...
     function someFunc():Void
     {
         /*Some code.*/
     }
+
+The code in callback is so-called a critical section.
 
 **Note, that lockedOblect can be only of reference type. If it is not, SynchronizationLockException will be thrown. For value type one should use an Interlocked class.**
 
@@ -106,7 +108,7 @@ we will probably see something like this:
 	 границ массива.
 	  ...
 
-It just will not work in the most cases. Although you may find out a variant that will seem to be correct, it will be just because of your (you're) luckness (luckless :-)). 
+It just will not work in the most cases. Although you might find out a variant that will seem to be correct, it will be just because of your (you're) luckness (luckless :-)). 
 Next example shows how a race condition can do unexpected things without an exception and how one can prevent it. We have a class called SomeClass which has many integer fields. It also has a method initializing these fields, but the author of this class did not make this method thread-safe. The class is:
 
 	class SomeClass 
@@ -225,7 +227,7 @@ The output:
     Main.hx:31: 1
     Main.hx:32: 1
 
-It happened because setIntegers was called twice and was executing asynchronously, so race condition took part. If we do not want the fields to be combination of result of threads' callbacks, we may use synchronization. Add the lock function to the callback in the following way:
+It happened because setIntegers was called twice and was executing asynchronously, so race condition took part. If we do not want the fields to be combination of result of threads' callbacks, we can use synchronization. Add the lock function to the callback in the following way:
 
 	class Main 
 	{
@@ -297,11 +299,24 @@ But one'd better to guarantee the method to be thrad-safe. To achieve it one can
 			});  
 		}
 
-In this case in our application we can type just
+In this case in the application we can type just
 
 		static function threadFunction(i:Dynamic):Void
 		{
 			sc.setIntegers(i);
 		}
 
-and 
+and do not mess with our head. But one should never forget that -- though it seems to be simpler -- it can cause the program to be slower a little bit; we guarantee that our method is thread-safe but what if thread-safety is not needed at all (in case of one-thread application, for example)? 
+
+The mutex method implements, as one may guess by naming, mutex. The syntax is:
+
+    Synchro.mutex(function() 
+        {
+            /*Some code.*/
+        });
+
+or the variant with named function. 
+
+**Note, that mutex implementing here is only local one. There is not global mutex so there is no need in using mutex instead of lock.**
+
+The only difference between these two methods is that mutex is very slower. Truth be hold, one must never use this mutex. It's added just because you, maybe, have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
