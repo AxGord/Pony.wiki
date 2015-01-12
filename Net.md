@@ -23,7 +23,7 @@ The first argument contains a server's IP, default value is "127.0.0.1". The sec
 
 **Note also, that program will surely crash if client's isWithLength is not equal to server's one.**
 
-If all the default values seems to be what you need, you may type just
+If all the default values seems to be what you need, you can type just
 
     var client = new SocketClient(60001);
 
@@ -43,7 +43,7 @@ The fifth and the main step is sending and receiving a data. To send data one sh
 
 It's pretty simple. 
 
-To receive data one should use callback with BytesInput -> Void type in client's onData signal. For example, server sent a number with double-precision floating-point format. You may receive it this way:
+To receive data one should use callback being of BytesInput -> Void type in client's onData signal. For example, server sent a number with double-precision floating-point format. You can receive it this way:
 
     client.onData.add(receiveCallback);
 
@@ -112,13 +112,13 @@ The sending/receiving process is similar to client's one. For example, you may u
 	    cl.send(b_out);
     });
 
-And the data will be sent to the client accepted. On the other hand, you may also use server's method send that provides sending to all the clients:
+And the data will be sent to the client accepted. On the other hand, you can also use server's method send that provides sending to all the clients:
 
     var b_out:BytesOutput = new BytesOutput();
     b_out.writeDouble(23.23);
     server.send(b_out);
 
-Or you may use send2other method which sends data to all the clients except chosen one. The using looks like this:
+Or you can use send2other method which sends data to all the clients except chosen one. The using looks like this:
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -127,7 +127,7 @@ Or you may use send2other method which sends data to all the clients except chos
 		server.send2other(b_out, cl);
     });
 
-To receive the data one may use an onData signal the same way as client. Let the client send the string "Hello, World!", then to receive it type:
+To receive the data one can use an onData signal the same way as client. Let the client send the string "Hello, World!", then to receive it type:
 
     server.onData.add(function(b_in:BytesInput)
     {
