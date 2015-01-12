@@ -92,7 +92,7 @@ The third step is listening. It is implemented by socket's Listen method, the de
 
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
 
-There is also a signal misleadingly named onConnect that allows one to do something when accepting is done. Its type is SocketClient -> Void and it may be used this way:
+There is also a signal misleadingly named onConnect that allows one to do something when accepting is done. It  is of SocketClient -> Void type and it can be used this way:
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -103,7 +103,7 @@ Of course, you may use not only anonymous function as considered before.
 
 **To prepare a server to interact one doesn't need to do anything but calling the constructor.**
 
-The sending/receiving process is similar to client's one. For example, you may use an onConnect signal to send a data to accepted client. As noted before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data this way:
+The sending/receiving process is similar to client's one. For example, you can use an onConnect signal to send a data to accepted client. As noted before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data this way:
 
     server.onConnect.add(function(cl:SocketClient)
     {
@@ -223,7 +223,7 @@ In conclusion, the defining of the callback which is called when server receives
 
 Don't forget to stop for asynchronous sockets to finish their executing before the application does. 
 
-The example a little more complicated. We have now five clients, and the server tells about client connecting to all the clients. The code is:
+The example a little more complicated. We have now five clients, and the server tells about connecting client to all the clients. The code is:
 
     package ;
 
@@ -335,5 +335,4 @@ The output is:
 
     SocketClientBase.hx:89: Reconnect after 500 ms
     Main.hx:25: Client successfully connected.
-
 
