@@ -32,7 +32,7 @@ or
 
 ### Examples
 
-Let us create a simple example. We need to create an array of integers in main thread and push onto it numbers  in child threads. The first of all, create an array:
+Let us consider a simple example. We need to create an array of integers in main thread and push onto it numbers  in child threads. The first of all, create an array:
 
     static var arr:Array<Int> = new Array();
 
@@ -95,7 +95,7 @@ For example, if we don't have lock, i. e.
 
     static function threadFunction(i:Dynamic):Void
     {
-	arr.push(i);
+	    arr.push(i);
     }
 
 we will probably see something like this:
@@ -225,7 +225,7 @@ The output:
     Main.hx:31: 1
     Main.hx:32: 1
 
-It happened because setIntegers was called twice and was executing asynchronously, so race condition took part. If we do not want the fields to be combination of result of threads' callbacks, we may use synchronization. Add the lock function to the callback the following way:
+It happened because setIntegers was called twice and was executing asynchronously, so race condition took part. If we do not want the fields to be combination of result of threads' callbacks, we may use synchronization. Add the lock function to the callback in the following way:
 
 	class Main 
 	{
@@ -270,3 +270,38 @@ The output
 	Main.hx:32: 1
 
 is as it was excepted. 
+
+But one'd better to guarantee the method to be thrad-safe. To achieve it one can rebuild the method in the following way:
+
+	public function setIntegers(integer:Int)
+		{
+			Synchro.lock(this, function()
+			{
+				i = integer;
+				Sys.sleep(Math.random()/10);
+				i1 = integer;
+				Sys.sleep(Math.random()/10);
+				i2 = integer;
+				Sys.sleep(Math.random()/10);
+				i3 = integer;
+				Sys.sleep(Math.random()/10);
+				i4 = integer;
+				Sys.sleep(Math.random()/10);
+				i5 = integer;
+				Sys.sleep(Math.random()/10);
+				i6 = integer;
+				Sys.sleep(Math.random()/10);
+				i7 = integer;
+				Sys.sleep(Math.random()/10);
+				i8 = integer;
+			});  
+		}
+
+In this case in our application we can type just
+
+		static function threadFunction(i:Dynamic):Void
+		{
+			sc.setIntegers(i);
+		}
+
+and 
