@@ -34,7 +34,7 @@ The code in callback is so-called a critical section.
 
 ### Examples
 
-Let us consider a simple example. We need to create an array of integers in main thread and push onto it numbers  in child threads. The first of all, create an array:
+Let us consider a simple example. We need to create an array of integers in main thread and push onto it numbers  in child threads. The first of all, we create an array:
 
     static var arr:Array<Int> = new Array();
 
@@ -319,4 +319,4 @@ or the variant with named function.
 
 **Note, that mutex implementing here is only local one. There is not global mutex so there is no need in using mutex instead of lock.**
 
-The only difference between these two methods is that mutex is very slower. Truth be hold, one must never use this mutex. It's added just because you, maybe, have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
+The only difference between these two methods is that mutex is much slower. Truth be hold, one must never use this mutex. It's added just because you, maybe, have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
