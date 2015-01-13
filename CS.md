@@ -3,7 +3,7 @@ A library providing specific CSharp features.
 ## Introduction 
 When necessary to use CSharp platform, one faces the trouble when some specific CSharp keywords is lacking in Haxe. The library helps to use them. By now there is just one class Synchro providing thread synchronization. 
 ## Synchro
-A static class providing synchronisation. It has two methods: lock and mutex. 
+A static class providing synchronization. It has two methods: lock and mutex. 
 ### Methods
 Lock method implements a lock keyword. CSharp syntax is:
 
@@ -273,7 +273,7 @@ The output
 
 is as it was excepted. 
 
-But one'd better to guarantee the method to be thrad-safe. To achieve it one can rebuild the method in the following way:
+But one'd better to guarantee the method to be thrad-safe. To achieve it one can rebuild the method like this:
 
 	public function setIntegers(integer:Int)
 		{
@@ -317,6 +317,6 @@ The mutex method implements, as one may guess by naming, mutex. The syntax is:
 
 or the variant with named function. 
 
-**Note, that mutex implementing here is only local one. There is not global mutex so there is no need in using mutex instead of lock.**
+**Note, that mutex implemented here is only local one. There is not global mutex so there is no need in using mutex instead of lock.**
 
 The only difference between these two methods is that mutex is much slower. Truth be hold, one must never use this mutex. It's added just because you, maybe, have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
