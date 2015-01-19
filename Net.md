@@ -7,7 +7,7 @@ The library consists of several classes and interfaces: SocketServer, SocketClie
 ## Steps of interaction
 There are seven steps of socket interaction and these steps are: creating, binding, listening, connecting/accepting, reading/writing, preparing to close, closing. Let's consider them for sockets to be a client and a server. 
 ### Client steps
-The first action you have to do with every socket is to create it. As mentioned before, the class representing client socket is SocketClient so to create client you should use constructor, 
+The first action you have to do with any socket is to create it. As mentioned before, the class representing client socket is SocketClient so to create client you should use constructor, 
 
     var client = new SocketClient("127.0.0.1", 60001, -1, true);
 
