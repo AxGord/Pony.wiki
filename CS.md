@@ -5,7 +5,7 @@ When necessary to use CSharp platform, one faces the trouble when some specific 
 ## Synchro
 A static class providing synchronization. It has two methods: lock and mutex. 
 ### Methods
-Lock method implements a lock keyword. CSharp syntax is:
+Lock method implements a [lock keyword](http://msdn.microsoft.com/en-us/library/vstudio/c5kehkcz(v=vs.100).aspx). CSharp syntax is:
 
     lock(LockedObject)
     {
@@ -53,7 +53,7 @@ The callback is:
 	    Synchro.lock(arr, function()arr.push(i));
     }
 
-And do not forget to stop main thread and watch the output:
+And do not forget to stop the main thread and watch the output:
 
     Sys.getChar(false);
     trace(arr);
@@ -308,7 +308,7 @@ In this case in the application we can type just
 
 and do not mess with our head. But one should never forget that -- though it seems to be simpler -- it can cause the program to be slower a little bit; we guarantee that our method is thread-safe but what if thread-safety is not needed at all (in case of one-thread application, for example)? 
 
-The mutex method implements, as one may guess by naming, mutex. The syntax is:
+The mutex method implements, as one may guess by naming, [mutex](http://msdn.microsoft.com/en-us/library/system.threading.mutex(v=vs.110).aspx). The syntax is:
 
     Synchro.mutex(function() 
         {
@@ -319,4 +319,15 @@ or the variant with named function.
 
 **Note, that mutex implemented here is only local one. There is not global mutex so there is no need in using mutex instead of lock.**
 
-The only difference between these two methods is that mutex is much slower. Truth be hold, one must never use this mutex. It's added just because you, maybe, have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
+The only difference between these two methods is that mutex is much slower. Truth be hold, one must never use this mutex. It's added just because you might have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
+
+## Links
+For those who want to get more:
+* [Lock](http://msdn.microsoft.com/en-us/library/vstudio/c5kehkcz(v=vs.100).aspx);
+* [Lock](http://msdn.microsoft.com/ru-ru/library/c5kehkcz.aspx) (russian);
+* [Mutex](http://msdn.microsoft.com/en-us/library/system.threading.mutex(v=vs.110).aspx);
+* [Mutex](http://msdn.microsoft.com/ru-ru/library/system.threading.mutex(v=vs.110).aspx) (russian);
+* [About threading](http://msdn.microsoft.com/en-us/library/3e8s7xdd(v=vs.110).aspx);
+* [About threading](http://msdn.microsoft.com/ru-ru/library/3e8s7xdd(v=vs.110).aspx) (russian);
+* [More mutexes](http://msdn.microsoft.com/en-us/library/hw29w7t1(v=vs.110).aspx);
+* [More mutexes](http://msdn.microsoft.com/ru-ru/library/hw29w7t1(v=vs.110).aspx) (russian).
