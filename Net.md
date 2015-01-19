@@ -336,3 +336,9 @@ The output is:
     SocketClientBase.hx:89: Reconnect after 500 ms
     Main.hx:25: Client successfully connected.
 
+##Links
+
+Since the C# sockets seems to be the most uncorrect one, I decided to list these links. They may be useful for those who face some troubles using C# sockets and, being a desperado, decide to solve them.
+* [Socket code examples](http://msdn.microsoft.com/ru-ru/library/w89fhyex(v=vs.110).aspx) (russian);
+* [Winsock](http://msdn.microsoft.com/ru-ru/library/dd335942.aspx#Section8) (russian);
+* [For desperated](http://www.lords-prayer-words.com).
