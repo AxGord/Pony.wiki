@@ -81,10 +81,14 @@ In main function we create a server and a client,
 		var server:SocketServer = new SocketServer(6001);
 		var client:SocketClient = new SocketClient(6001);
 
-The using of Protocol is based on _SomeMessage_Builder_ class, that represents the structure depicted in _SomeMessage_. Let us create instances of both classes. First import them,
+The using of Protocol is based on _SomeMessage_Builder_ class, that represents the structure depicted in _SomeMessage_. Let us create instances of both classes. First import them and add writers and mergers by using,
 
     import example.SomeMessage_Builder;
     import example1.SomeMessage1_Builder;
+    using example.SomeMessage_Writer;
+    using example.SomeMessage_Merger;
+    using example1.SomeMessage1_Writer;
+    using example1.SomeMessage1_Merger;
 
 and create,
 
@@ -115,8 +119,132 @@ To receive the data and deserialize the message we use _mergeFrom_ method in onD
 		trace(protoServer.int2);
 	}
 
+Note, that we use here a _LimitableBytesInput_ class so we need to import it,
+
+    import com.dongxiguo.protobuf.binaryFormat.LimitableBytesInput;
+
 The output:
 
     Main.hx:58: 12334
     Main.hx:59: 345
 
+All the code:
+
+	package ;
+
+	import example.SomeMessage_Builder;
+	using example.SomeMessage_Writer;
+	using example.SomeMessage_Merger;
+	import haxe.io.BytesInput;
+	import haxe.io.BytesOutput;
+	import com.dongxiguo.protobuf.binaryFormat.LimitableBytesInput;
+	import example1.SomeMessage1_Builder;
+	using example1.SomeMessage1_Writer;
+	using example1.SomeMessage1_Merger;
+	import pony.net.SocketClient;
+	import pony.net.SocketServer;
+
+	class Main 
+	{
+		static function main()
+		{
+			var server:SocketServer = new SocketServer(6001);
+			var client:SocketClient = new SocketClient(6001);
+			var protoServer = new SomeMessage_Builder();
+			var protoClient = new SomeMessage1_Builder();
+			protoClient.int1 = 12334;
+			protoClient.int2 = 345;
+			var b_out:BytesOutput = new BytesOutput();
+			protoClient.writeTo(b_out);
+			client.send(b_out);
+			server.onData << function(b_in:BytesInput)
+			{
+				var inp:LimitableBytesInput = new LimitableBytesInput(b_in.readAll());
+				protoServer.mergeFrom(inp);
+				trace(protoServer.int1);
+				trace(protoServer.int2);
+			}
+			Sys.getChar(false);
+		}
+	}
+
+## Using Protobuf
+
+Let us consider how Protobuf library helps to implement interaction. The example we are going to try to make out will be similar to previous one. We have two instances of Protobuf,
+
+	static var protoServer:Protobuf<SomeMessage_Builder, SomeMessage1_Builder>;
+	static var protoClient:Protobuf<SomeMessage1_Builder, SomeMessage_Builder>;
+
+The messages being used here are the same. 
+
+**Notice one important thing: the first type in declaring Protobuf is a message we will write to, the second - a message we will merge from.** 
+
+We initialize them in the following way:
+
+		protoServer = new Protobuf<SomeMessage_Builder, SomeMessage1_Builder>(new SocketServer(60001), example.SomeMessage_Writer.writeTo, example1.SomeMessage1_Merger.mergeFrom);
+		protoClient = new Protobuf<SomeMessage1_Builder, SomeMessage_Builder>(new SocketClient(60001, 3000), example1.SomeMessage1_Writer.writeTo, example.SomeMessage_Merger.mergeFrom);
+
+The constructor has three arguments:
+
+* The first one is a socket, INet (INet is an interface implemented by SocketServer and SocketClient, so one can set the first argument to be either server or client);
+* The second one is a writer function being in Writer class;
+* The third one is a merger function being in Merger class. 
+
+Next we set an onData callback for server,
+
+	protoServer.onData.add(function(builder:SomeMessage1_Builder):Void
+	{
+		trace(builder.int1);
+	});
+
+And send a data from client. Note, that sending is not similar to what it is in SocketClient class. We have to set a callback like this:
+
+	protoClient.send(function(builder:SomeMessage1_Builder)
+	{
+		builder.int1 = 10;
+	});
+
+The last step, being seemingly the most unnatural, is 
+
+    DeltaTime.fixedDispatch(); 
+
+Since _DeltaTime.fixedUpdate_ is used in Protobuf implementation, we have to dispatch the signal. Just take it as a matter of course. To use it, we, indeed, need to import _DeltaTime_,
+
+	import pony.time.DeltaTime;
+ 
+The output is:
+
+    Main.hx:35: 10
+
+All the code:
+
+	package ;
+
+	import example.SomeMessage_Builder;
+	import pony.time.DeltaTime;
+	import example1.SomeMessage1_Builder;
+	import pony.net.Protobuf;
+	import pony.net.SocketClient;
+	import pony.net.SocketServer;
+
+	class Main 
+	{
+		static var protoServer:Protobuf<SomeMessage_Builder, SomeMessage1_Builder>;
+		static var protoClient:Protobuf<SomeMessage1_Builder, SomeMessage_Builder>;
+		
+		static function main() 
+		{
+			protoServer = new Protobuf<SomeMessage_Builder, SomeMessage1_Builder>(new SocketServer(60001), example.SomeMessage_Writer.writeTo, example1.SomeMessage1_Merger.mergeFrom);
+			protoClient = new Protobuf<SomeMessage1_Builder, SomeMessage_Builder>(new SocketClient(60001, 3000), example1.SomeMessage1_Writer.writeTo, example.SomeMessage_Merger.mergeFrom);
+			protoServer.onData.add(function(builder:SomeMessage1_Builder):Void
+			{
+				trace(builder.int1);
+			});
+			protoClient.send(function(builder:SomeMessage1_Builder)
+			{
+				builder.int1 = 10;
+			});
+			DeltaTime.fixedDispatch();
+			Sys.getChar(false);
+		}
+	}
