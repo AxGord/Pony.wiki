@@ -50,11 +50,11 @@ Next step is converting our _.proto_ file to _.bin_. To do it I created a file n
     protoc Sample.proto --descriptor_set_out=example.proto.bin
 
 Then I added this to pre-build section (I use FlashDevelop IDE, so the path looks like this: Project - Properties - Build - PreBuild Command Line). 
-So the last step is running it with macro
+So, the last step is running it with macro
 
     --macro com.dongxiguo.protobuf.commandLine.Importer.importDescroptorFileSet('example.proto.bin')
 
-(In FlashDevelop the path is Project - Propeties - Compiler Options - Additional Compiler Options). If all is done right, you will see the file named _example.proto.bin_. In fact, we also have three files called _SomeMessage_Builder.cs_, _SomeMessage_Merger.cs_, _SomeMessage_Writer.cs_ (I have .cs files because i set the platform to be C#). These files contain classes that allow to serialize and deserialize a data. 
+(In FlashDevelop the path is Project - Propeties - Compiler Options - Additional Compiler Options). If all is done right, you will see the file named _example.proto.bin_. In fact, we also have three files called _SomeMessage_Builder.cs_, _SomeMessage_Merger.cs_, _SomeMessage_Writer.cs_ (I have .cs files because I set the platform to be C#). These files contain classes that allow to serialize and deserialize a data. 
 
 The time has come to see how Protocol Buffer can be used in net interaction. First we are not going to use a Protobuf class for better understanding. So, let us have two _.proto_ files,
 
