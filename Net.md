@@ -339,6 +339,7 @@ The output is:
 ##Links
 
 Since the C# sockets seems to be the most uncorrect one, I decided to list these links. They may be useful for those who face some troubles using C# sockets and, being a desperado, decide to solve them.
+* [Socket code examples](https://msdn.microsoft.com/en-us/library/w89fhyex(v=vs.110).aspx);
 * [Socket code examples](http://msdn.microsoft.com/ru-ru/library/w89fhyex(v=vs.110).aspx) (russian);
 * [Winsock](http://msdn.microsoft.com/ru-ru/library/dd335942.aspx#Section8) (russian);
 * [For desperated](http://www.lords-prayer-words.com) (to tell the truth, it is the most useful link to develop some kind of C# sockets).
