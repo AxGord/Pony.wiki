@@ -248,3 +248,9 @@ All the code:
 			Sys.getChar(false);
 		}
 	}
+
+## Links
+
+* [Protocol Buffers, language guide](https://developers.google.com/protocol-buffers/docs/proto);
+* [Protocol Buffers, style guide](https://developers.google.com/protocol-buffers/docs/style);
+* [Protoc-gen-haxe](https://github.com/Atry/protoc-gen-haxe);
