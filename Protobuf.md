@@ -255,7 +255,7 @@ All the code:
 
 ### _send_ vs _queue_
 
-There are two functions with similar functionality, are _send_ and _queue_. The difference between them is that _send_ builds "solid" structure and sends it whole then, while _queue_ forms a queue of a data and sends each element of it independently. 
+There are two functions with similar functionality, _send_ and _queue_. The difference between them is that _send_ builds "solid" structure and sends it whole then, while _queue_ forms a queue of a data and sends each element of it independently. 
 
 ## Links
 
