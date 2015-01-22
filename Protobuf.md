@@ -43,9 +43,9 @@ Let us consider the example that shows how to use Protocol Buffer. The first of 
 		required int32 int2 = 2;
 	}
 
-Save it called _Sample.proto_. 
+Save it with name _Sample.proto_. 
 
-Next step is converting our _.proto_ file to _.bin_. To do it I created a file named CreateProto.cmd and typed in it
+Next step is converting our _.proto_ file to _.bin_ one. To do it I created a file named CreateProto.cmd and typed in it
     
     protoc Sample.proto --descriptor_set_out=example.proto.bin
 
