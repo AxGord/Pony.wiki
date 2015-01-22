@@ -206,12 +206,15 @@ And send a data from client. Note, that sending is not similar to what it is in 
 
 The last step, being seemingly the most unnatural, is 
 
-    DeltaTime.fixedDispatch(); 
+    Timer.delay(1000/60, DeltaTime.fixedUpdate.dispatch.bind(1000/60));
 
-Since _DeltaTime.fixedUpdate_ is used in Protobuf implementation, we have to dispatch the signal. Just take it as a matter of course. To use it, we, indeed, need to import _DeltaTime_,
+Since _DeltaTime.fixedUpdate_ is used in Protobuf implementation, we have to do it. Just take it as a matter of course. To use it, we, indeed, need to import _Timer_ and _DeltaTime_,
 
 	import pony.time.DeltaTime;
- 
+	import pony.time.Timer;
+
+**Note, that this is needed only when platform is C#.** 
+
 The output is:
 
     Main.hx:35: 10
@@ -222,6 +225,7 @@ All the code:
 
 	import example.SomeMessage_Builder;
 	import pony.time.DeltaTime;
+	import pony.time.Timer;
 	import example1.SomeMessage1_Builder;
 	import pony.net.Protobuf;
 	import pony.net.SocketClient;
@@ -248,6 +252,10 @@ All the code:
 			Sys.getChar(false);
 		}
 	}
+
+### _send_ vs _queue_
+
+There are two functions with similar functionality, these functions are _send_ an _queue_. The difference between them is that _send_ builds "solid" structure and sends it whole then, while _queue_ forms a queue of a data and sends each element of it independently. 
 
 ## Links
 
