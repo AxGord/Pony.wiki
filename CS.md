@@ -319,7 +319,7 @@ or the variant with named function.
 
 **Note, that mutex implemented here is only local one. There is not global mutex so there is no need in using mutex instead of lock.**
 
-The only difference between these two methods is that mutex is much slower. Truth be hold, one must never use this mutex. It's added just because you might have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
+The only difference between these two methods is that mutex is much slower. Truth be told, one must never use this mutex. It's added just because you might have some strange, unbelievable reasons to prefer mutex to lock (maybe, the "lock" word in your country is considered to be a sponsor of terrorism or so, so it is out of law). 
 
 ## Links
 For those who want to get more:
