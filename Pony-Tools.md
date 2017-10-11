@@ -15,5 +15,8 @@ Then open pony.xml in editor
 
 Xml configuration contains sections for pony tools modules.
 
-Tools modules:
+Tools configuration sections:
+* [Server section](./Server-section)
 * [Prepare sections](./Prepare-sections)
+* [Build sections](./Build-sections)
+* [Post build sections](./Post-build-sections)
