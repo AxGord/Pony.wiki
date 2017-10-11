@@ -1,5 +1,6 @@
 Pony Tools
 ============
+Tools for prepare, testing, building and publication application.
 Supported OS: Windows and Mac OS
 
 Installation
