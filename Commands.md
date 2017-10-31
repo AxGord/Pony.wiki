@@ -14,4 +14,8 @@
 
 ```pony create server``` - create pony server config in current project
 
-```pony server``` - run pony server
+```pony server``` - run pony server (test server, proxy or haxe build server, using xml cfg)
+
+```pony build``` - build app
+
+```pony run``` - build and run application
