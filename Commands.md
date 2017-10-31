@@ -19,3 +19,11 @@
 ```pony build``` - build app
 
 ```pony run``` - build and run application
+
+```pony lines``` - show lines count
+
+```pony license create bsd AUTHOR EM@IL``` - create bsd license file
+
+```pony license create closed COMPANY - AUTHOR EM@IL``` - create closed license file
+
+```pony license update``` - put LICENSE.txt in hx files
