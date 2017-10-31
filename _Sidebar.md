@@ -6,3 +6,9 @@
     * [Prepare sections](/AxGord/Pony/wiki/Prepare-sections)
     * [Build sections](/AxGord/Pony/wiki/Build-sections)
     * [Post build sections](/AxGord/Pony/wiki/Post-build-sections)
+
+* [Net](/AxGord/Pony/wiki/Net)
+    * [RPC](/AxGord/Pony/wiki/RPC)
+
+* Platforms
+    * [CS](/AxGord/Pony/wiki/CS)
