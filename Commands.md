@@ -1,0 +1,13 @@
+```pony help``` - show help
+
+```pony create js``` - create pony js project in current folder with vscode config
+
+```pony create js ProjectName``` - create named pony js project in current folder with vscode and haxedevelop config
+
+```pony create node``` - create pony nodejs project in current folder with vscode config
+
+```pony create node ProjectName``` - create named pony models project in current folder with vscode and haxedevelop config
+
+```pony create pixijs``` - create pony pixijs project in current folder with vscode config
+
+```pony create pixijs ProjectName``` - create named pony pixijs project in current folder with vscode and haxedevelop config
