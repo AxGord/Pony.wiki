@@ -11,3 +11,7 @@
 ```pony create pixijs``` - create pony pixijs project in current folder with vscode config
 
 ```pony create pixijs ProjectName``` - create named pony pixijs project in current folder with vscode and haxedevelop config
+
+```pony create server``` - create pony server config in current project
+
+```pony server``` - run pony server
