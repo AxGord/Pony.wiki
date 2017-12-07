@@ -31,7 +31,7 @@ class Main {
 ## Remote event dispatch
 
 ```
-class MessageProtocol extends pony.net.RPC<MessageProtocol> implements pony.magic.HasSignal implements pony.net.IRPC {
+class User extends pony.net.RPC<User> implements pony.magic.HasSignal implements pony.net.IRPC {
 
     @:rpc public var onHello:pony.events.Signal1<String>;
 
