@@ -43,7 +43,7 @@ Example:
             <input>file.png</input>
             <input>folder/<input>
         </unit>
-        <unit format="jpg" scale="0.6" quality="1" rotation="false>
+        <unit format="jpg" scale="0.6" quality="1" rotation="false">
             <output>animation</output>
             <input>animation/</input>
         </unit>
