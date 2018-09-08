@@ -26,7 +26,21 @@
 
 ```pony run``` - build and run application
 
-```pony lines``` - show lines count
+```pony zip``` - Build project and pack result after
+
+```pony ftp``` - Build project and send result after on ftp server
+
+```pony remote``` - Run commands on remote pony build server
+
+```pony hash``` - Create hashes list for files from config
+
+```pony unpack``` - Unpack files from config archives
+
+```pony haxelib``` - Haxelib tools
+
+```pony lines``` - Print lines count
+
+```pony chars``` - Show chars in .fnt file
 
 ```pony license create bsd AUTHOR EM@IL``` - create bsd license file
 
