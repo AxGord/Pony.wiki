@@ -14,6 +14,12 @@
 
 ```pony create server``` - create pony server config in current project
 
+```pony create electron``` - create simple pony electron application
+
+```pony create pixielectron``` - create pony pixi.js electron application
+
+```pony create monacoelectron``` - create pony electron application with monaco editor
+
 ```pony server``` - run pony server (test server, proxy or haxe build server, using xml cfg)
 
 ```pony build``` - build app
