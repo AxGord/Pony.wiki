@@ -1,15 +1,18 @@
 Tools for prepare, testing, building and publication application.
 
-Supported OS: Windows and Mac OS
+Supported OS: Windows,  Mac OS and Linux
 
 Installation
 
+    haxelib install pony
     haxelib run pony
 
 Create project file
 
     cd PROJECT_PATH
-    pony create PROJECT_NAME
+    pony create PROJECT_TYPE PROJECT_NAME
+
+Project types: server, node, pixi, xmlpixi, js, neko, electron, pixielectron, monacoelectron, cc, cordova
 
 Then open pony.xml in editor
 
