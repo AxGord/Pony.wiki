@@ -20,6 +20,10 @@ Unstable version
 
     haxelib git pony https://github.com/AxGord/Pony
 
+Install Pony Tools
+
+    haxelib run pony
+
 Pony good with
 ==============
 * [HUGS (Haxe Unity Glue...Stuff!)](https://github.com/proletariatgames/HUGS)
