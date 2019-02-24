@@ -20,6 +20,8 @@
 
 ```pony create monacoelectron``` - create pony electron application with monaco editor
 
+```pony create site``` - create web site on pony
+
 ```pony server``` - run pony server (test server, proxy or haxe build server, using xml cfg)
 
 ```pony build``` - build app
