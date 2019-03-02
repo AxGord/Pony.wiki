@@ -1,14 +1,12 @@
 <p align="center"><img width="65%" src="http://qlex.ru/pony_logo_hor.svg?v=1"/></p>
 
-The library has a set of tools for develop, prepare, building, testing and publication project.
+Pony is a set of tools for developing, preparing, building, testing and publishing projects.
 
-Can be used for create nodejs, php, pixijs, openfl, unity3d, flash applications.
+It can be used for creating NodeJS, PHP, PixiJS, OpenFL, Unity3D, and Flash applications.
 
-Work on server or client sides.
+It works on servers or client-side.
 
-Library has XML based UI building system and components.
-
-Has powerful event system and many utils functional.
+The library has an XML-based UI building system and components, a powerful event system, and many utility functions.
 
 Installation
 ============
@@ -24,7 +22,7 @@ Install Pony Tools
 
     haxelib run pony
 
-Pony good with
+Pony works with:
 ==============
 * [HUGS (Haxe Unity Glue...Stuff!)](https://github.com/proletariatgames/HUGS)
 * [Pixi.js](https://github.com/pixijs/pixi-haxe)
@@ -35,7 +33,7 @@ Pony good with
 * [Base files for PonyNode site engine](https://github.com/AxGord/PonyNode)
 * [haxe-continuation](https://github.com/Atry/haxe-continuation)
 
-Sometimes need npm
+Sometimes you will need NPM:
 ------------------
 * [node-midi](https://github.com/justinlatimer/node-midi)
 * [node-mysql](https://github.com/felixge/node-mysql)
