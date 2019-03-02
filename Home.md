@@ -2,7 +2,7 @@
 
 Pony is a set of tools for developing, preparing, building, testing and publishing projects.
 
-It can be used for creating NodeJS, PHP, PixiJS, OpenFL, Unity3D, and Flash applications.
+It can be used for creating NodeJS, PHP, PixiJS, OpenFL, Unity3D, Flash, Electron, Cordova, and Cocos Creator applications.
 
 It works on servers or client-side.
 
