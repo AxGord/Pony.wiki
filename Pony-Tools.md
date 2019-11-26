@@ -12,7 +12,7 @@ Create project file
     cd PROJECT_PATH
     pony create PROJECT_TYPE PROJECT_NAME
 
-Project types: server, node, pixi, xmlpixi, js, neko, electron, pixielectron, monacoelectron, cc, cordova
+Project types: server, node, heaps, heapsxml, pixi, xmlpixi, js, neko, electron, pixielectron, monacoelectron, cc, cordova
 
 Then open pony.xml in editor
 
