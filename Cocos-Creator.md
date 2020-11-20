@@ -1,6 +1,6 @@
 0. Install actual versions of Cocos Creator, Haxe, Pony.
 
-1. Create Cocos Creator project.
+1. Create a Cocos Creator project.
 
 ![Step 01. Create CC Project](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_01_create_cc_project.png?raw=true)
 
@@ -12,13 +12,13 @@
 
 ![Step 03. Open in vscode](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_03_open_in_vscode.png?raw=true)
 
-4. Enable all recommended extensions global or only current workspace.
+4. Enable all recommended extensions global or only current workspace (shift + cmd + p).
 
 ![Step 04a. Show recommended ext](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_04a_show_recommended_ext.png?raw=true)
 
 ![Step 04b. Enable all recommended ext](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_04b_enable_all_recommended_ext.png?raw=true)
 
-5. Allow automatic tasks in the folder.
+5. Allow automatic tasks in the folder  (shift + cmd + p).
 
 ![Step 05a. Manage autotasks](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_05a_manage_autotasks.png?raw=true)
 
@@ -30,7 +30,7 @@
 
 ![Step 06b. Server](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_06b_server.png?raw=true)
 
-7. Write test code and build (cmd + shift + b).
+7. Write test code and build (shift + cmd + b).
 
 ![Step 07. Write test code and build](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_07_write_test_code_and_build.png?raw=true)
 
