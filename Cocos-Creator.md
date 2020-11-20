@@ -30,7 +30,7 @@
 
 ![Step 06b. Server](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_06b_server.png?raw=true)
 
-7. Write test code and build.
+7. Write test code and build (cmd + shift + b).
 
 ![Step 07. Write test code and build](https://github.com/AxGord/Pony/blob/gh-pages/images/wiki/cc/step_07_write_test_code_and_build.png?raw=true)
 
