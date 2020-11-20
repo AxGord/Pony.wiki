@@ -13,4 +13,4 @@
 
 * Platforms
     * [CS](/AxGord/Pony/wiki/CS)
-    * [CocosCreator](/AxGord/Pony/wiki/CC)
+    * [Cocos Creator](/AxGord/Pony/wiki/CC)
