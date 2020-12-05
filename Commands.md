@@ -8,6 +8,10 @@
 
 ```pony create swf ProjectName``` - create named pony flash project (swf) in the current folder with vscode and haxedevelop config
 
+```pony create air``` - create pony Air project (swf) in the current folder with vscode config
+
+```pony create air ProjectName``` - create named pony Air project (swf) in the current folder with vscode and haxedevelop config
+
 ```pony create node``` - create pony nodejs project in the current folder with vscode config
 
 ```pony create node ProjectName``` - create named pony models to project in the current folder with vscode and haxedevelop config
