@@ -61,3 +61,5 @@
 ```pony license create closed COMPANY - AUTHOR EM@IL``` - create the closed license file
 
 ```pony license update``` - put LICENSE.txt in hx files
+
+```pony generate webmodel ModelName``` - generate web model for pony site
