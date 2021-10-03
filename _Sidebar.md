@@ -14,3 +14,5 @@
 * Platforms
     * [CS](/AxGord/Pony/wiki/CS)
     * [Cocos Creator](/AxGord/Pony/wiki/Cocos-Creator)
+
+* [Reference book](http://axgord.github.io/Pony/)
