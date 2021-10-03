@@ -1,8 +1,8 @@
 # Remote Procedure Call
-Using -lib hxbit
+Using -lib hxbitmini
 
 ## Remote methods call
-```
+```haxe
 class MessageProtocol extends pony.net.RPC<MessageProtocol> implements pony.net.IRPC {
 
 	@:rpc @:extern inline
@@ -30,7 +30,7 @@ class Main {
 
 ## Remote event dispatch
 
-```
+```haxe
 class User extends pony.net.RPC<User> implements pony.magic.HasSignal implements pony.net.IRPC {
 
     @:rpc public var onHello:pony.events.Signal1<String>;
