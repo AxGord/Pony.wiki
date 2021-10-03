@@ -8,9 +8,9 @@ The library consists of several classes and interfaces: SocketServer, SocketClie
 There are seven steps of socket interaction and these steps are: creating, binding, listening, connecting/accepting, reading/writing, preparing to close, closing. Let's consider them for sockets to be a client and a server. 
 ### Client steps
 The first action you have to do with any socket is to create it. As mentioned before, the class representing client socket is SocketClient so to create client you should use constructor, 
-
-    var client = new SocketClient("127.0.0.1", 60001, -1, true);
-
+```haxe
+var client = new SocketClient("127.0.0.1", 60001, -1, true);
+```
 The arguments are:
 * first - host IP-address, string;
 * second - port, integer;
@@ -24,9 +24,9 @@ The first argument contains a server's IP, default value is "127.0.0.1". The sec
 **Note also, that program will surely crash if client's isWithLength is not equal to server's one.**
 
 If all the default values seems to be what you need, you can type just
-
-    var client = new SocketClient(60001);
-
+```haxe
+var client = new SocketClient(60001);
+```
 Next step one should make is binding socket to local end point. Although it is necessary to bind server to pair IP/port, there is no need to do client the same way. Anyhow, the Connect method does it automatically so one doesn't need to mess with one's head.
 
 The third step is listening and it relates to server only.
@@ -36,52 +36,49 @@ The fourth step of interaction is connecting. The client socket connects to serv
 **By calling the constructor you "simultaneously" create the client and connect it to the server.**
 
 The fifth and the main step is sending and receiving a data. To send data one should form it by using a BytesOutput class and send by send method. The code is:
-
-    var data:BytesOutput = new BytesOutput();
-    data.writeString("Hello, World!");
-    client.send(data);
-
+```haxe
+var data:BytesOutput = new BytesOutput();
+data.writeString("Hello, World!");
+client.send(data);
+```
 It's pretty simple. 
 
 To receive data one should use callback being of BytesInput -> Void type in client's onData signal. For example, server sent a number with double-precision floating-point format. You can receive it this way:
+```haxe
+client.onData.add(receiveCallback);
 
-    client.onData.add(receiveCallback);
+/*Some code.*/
 
-    /*Some code.*/
-
-    static function receiveCallback(b_in:BytesInput):Void
-    {
-	    trace(b_in.readDouble());
-    }
-
+static function receiveCallback(b_in:BytesInput):Void {
+    trace(b_in.readDouble());
+}
+```
 Of course, it is not necessary callback to be static - it is just because used in static main function. You may declare callback inside main like this:
-
-    function receiveCallback(b_in:BytesInput):Void
-    {
-	    trace(b_in.readDouble());
-    }
-    client.onData.add(receiveCallback);
-
+```haxe
+function receiveCallback(b_in:BytesInput):Void {
+    trace(b_in.readDouble());
+}
+client.onData.add(receiveCallback);
+```
 But the most comfortable way is using an anonymous function:
-
-    client.onData.add(function(b_in:BytesInput)
-    {
-	    trace(b_in.readDouble());
-    });
-
+```haxe
+client.onData.add(function(b_in:BytesInput) {
+    trace(b_in.readDouble());
+});
+```
 When all the sending/receiving is done, the socket has to be correctly destroyed. There is a Shutdown function to do it the right way, it prepares the socket to destroy. In conclusion, there is a Close function to destroy the socket. Both these functions are in SocketClient's method destroy so all you need to do is to call it:
-
-    client.destroy();
-
+```haxe
+client.destroy();
+```
 It is guaranteed, that sending/receiving process executing when destroy is called ends correctly. 
 
 **To destroy the client just call the destroy method.**
 
 ### Server steps
 The class representing a server is SocketServer. Creating server is even simpler than doing client. The only argument one should set is port:
-
-    var server:SocketServer = new SocketServer(60001);
-
+```haxe
+var server:SocketServer = new SocketServer(60001);
+```
 The argument is a number of port the clients to connect to. The considering why there is just one argument lies below. 
 
 **Notice, that port in server's and client's constructors must be the same.**
@@ -93,56 +90,52 @@ The third step is listening. It is implemented by socket's Listen method, the de
 The fourth step is accepting the clients. To accept it is used asynchronous methods BeginAccept and EndAccept. All these methods - Bind, Listen, BeginAccept - is in the constructor so by calling it you do all the work needed to prepare the interaction. The EndAccept method is called in accept callback. 
 
 There is also a signal misleadingly named onConnect that allows one to do something when accepting is done. It  is of SocketClient -> Void type and it can be used this way:
-
-    server.onConnect.add(function(cl:SocketClient)
-    {
-        /*Some code.*/
-    });
-
+```haxe
+server.onConnect.add(function(cl:SocketClient) {
+    /*Some code.*/
+});
+```
 Of course, you may use not only anonymous function as considered before. 
 
 **To prepare a server to interact one doesn't need to do anything but calling the constructor.**
 
 The sending/receiving process is similar to client's one. For example, you can use an onConnect signal to send a data to accepted client. As noted before, when accepting becomes finished, the signal dispatches; the argument of function using here is a socket corresponding to accepted client. It means that you can send a data this way:
-
-    server.onConnect.add(function(cl:SocketClient)
-    {
-	    var b_out:BytesOutput = new BytesOutput();
-	    b_out.writeDouble(23.23);
-	    cl.send(b_out);
-    });
-
-And the data will be sent to the client accepted. On the other hand, you can also use server's method send that provides sending to all the clients:
-
+```haxe
+server.onConnect.add(function(cl:SocketClient) {
     var b_out:BytesOutput = new BytesOutput();
     b_out.writeDouble(23.23);
-    server.send(b_out);
-
+    cl.send(b_out);
+});
+```
+And the data will be sent to the client accepted. On the other hand, you can also use server's method send that provides sending to all the clients:
+```haxe
+var b_out:BytesOutput = new BytesOutput();
+b_out.writeDouble(23.23);
+server.send(b_out);
+```
 Or you can use send2other method which sends data to all the clients except chosen one. The using looks like this:
-
-    server.onConnect.add(function(cl:SocketClient)
-    {
-		var b_out:BytesOutput = new BytesOutput();
-		b_out.writeDouble(23.23);
-		server.send2other(b_out, cl);
-    });
-
+```haxe
+server.onConnect.add(function(cl:SocketClient) {
+    var b_out:BytesOutput = new BytesOutput();
+    b_out.writeDouble(23.23);
+    server.send2other(b_out, cl);
+});
+```
 To receive the data one can use an onData signal the same way as client. Let the client send the string "Hello, World!", then to receive it type:
-
-    server.onData.add(function(b_in:BytesInput)
-    {
-		trace(b_in.readString("Hello, World!".length));
-    });
-
+```haxe
+server.onData.add(function(b_in:BytesInput) {
+    trace(b_in.readString("Hello, World!".length));
+});
+```
 The sixth and seventh steps are just the same as in a client. To destroy server correctly one should just call 
-
-    server.destroy();
-
+```haxe
+server.destroy();
+```
 and it will do all the work needed. 
 
 ##Examples
 Let's consider a simple example. We need a client and a server, the client will connect to the server, the server will send a data to the client when it gets accepted, the client will do to the server.
-
+```haxe
     package ;
 
     import haxe.io.BytesInput;
@@ -178,7 +171,7 @@ Let's consider a simple example. We need a client and a server, the client will 
 		Sys.getChar(false);
 	}
     }
-
+```
 The first thing you should note is that exactly pony.net.SocketClient/Server imported, neither pony.net.cs.SocketClient/Server nor pony.net.nodejs.SocketClient/Server nor anything another one. 
 
 The output is:
@@ -187,44 +180,41 @@ The output is:
     Main.hx:34: Client says: 34,34.
 
 The two first strings are:
-
-    var server:SocketServer = new SocketServer(60001);
-    var client:SocketClient = new SocketClient(60001);
-
+```haxe
+var server:SocketServer = new SocketServer(60001);
+var client:SocketClient = new SocketClient(60001);
+```
 Here the server and the client is created, the client also starts to connect and the server starts to accept. 
-
-    server.onConnect.add(function(cl:SocketClient)
-    {
-		var b_out:BytesOutput = new BytesOutput();
-		b_out.writeDouble(23.23);
-		cl.send(b_out);
-    });
-
+```haxe
+server.onConnect.add(function(cl:SocketClient) {
+    var b_out:BytesOutput = new BytesOutput();
+    b_out.writeDouble(23.23);
+    cl.send(b_out);
+});
+```
 Here we define the callback which is called when server accepts a client. 
-
-    client.onData.add(function(b_in:BytesInput)
-    {
-		trace("Server says: " + b_in.readDouble() + ".");
-		var b_out:BytesOutput = new BytesOutput();
-		b_out.writeDouble(34.34);
-		client.send(b_out);
-    });
-
+```haxe
+client.onData.add(function(b_in:BytesInput) {
+    trace("Server says: " + b_in.readDouble() + ".");
+    var b_out:BytesOutput = new BytesOutput();
+    b_out.writeDouble(34.34);
+    client.send(b_out);
+});
+```
 The defining of the callback which is called when client receives a data. 
-
-    server.onData.add(function(b_in:BytesInput)
-    {
-		trace("Client says: " + b_in.readDouble() + ".");
-    });
-
+```haxe
+server.onData.add(function(b_in:BytesInput) {
+    trace("Client says: " + b_in.readDouble() + ".");
+});
+```
 In conclusion, the defining of the callback which is called when server receives a data. 
-
-    Sys.getChar(false);
-
+```haxe
+Sys.getChar(false);
+```
 Don't forget to stop for asynchronous sockets to finish their executing before the application does. 
 
 The example a little more complicated. We have now five clients, and the server tells about connecting client to all the clients. The code is:
-
+```haxe
     package ;
 
     import haxe.io.BytesInput;
@@ -262,7 +252,7 @@ The example a little more complicated. We have now five clients, and the server 
 		Sys.getChar(false);
     }
     }
-
+```
 The output is:
 
     Main.hx:31: Client # 0says: Client # 0 connected. It's me!
@@ -284,7 +274,7 @@ The output is:
 All the actions are just the same as in previous example. 
 
 The example with reconnect. We have client trying to connect to server while it doesn't exist. The code is:
-
+```haxe
     package ;
 
     import haxe.io.BytesInput;
@@ -311,17 +301,17 @@ The example with reconnect. We have client trying to connect to server while it 
 		Sys.getChar(false);
 	}
     }
-
+```
 Firstly note, that we use pony.time.Timer, it helps us to create a server. We have "empty" server, 
-
-    var server:SocketServer = null;
-
+```haxe
+var server:SocketServer = null;
+```
 and want the client to reconnect every 500 ms,
-
-    var client:SocketClient = new SocketClient(60001, 500);
-
+```haxe
+var client:SocketClient = new SocketClient(60001, 500);
+```
 Then we create "non-empty" server using Timer,
-
+```haxe
     Timer.delay(500, function() 
 		{
 			server = new SocketServer(60001);
@@ -330,7 +320,7 @@ Then we create "non-empty" server using Timer,
 				trace("Client successfully connected.");
 			});
 		});
-
+```
 The output is:
 
     SocketClientBase.hx:89: Reconnect after 500 ms
